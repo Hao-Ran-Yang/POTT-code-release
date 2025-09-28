@@ -35,9 +35,9 @@ parser.add_argument('--u_rel_tgt', type=int, default=1024, help='resolution of u
 
 parser.add_argument('--lr', type=float, default=1e-4, help='learning rate of branch and trunk')
 parser.add_argument('--step_num', type=int, default=19500, help='batch size of both domain')
-parser.add_argument('--reg', type=float, default=1e-0, help='trade-off of alignment term')
+parser.add_argument('--reg', type=float, default=1e-1, help='trade-off of alignment term')
 
-parser.add_argument('--rec', type=float, default=7e-1, help='learning rate of branch and trunk')
+parser.add_argument('--rec', type=float, default=1e-1, help='learning rate of branch and trunk')
 
 args = parser.parse_args()
 

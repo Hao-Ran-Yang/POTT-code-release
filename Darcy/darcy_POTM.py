@@ -37,9 +37,8 @@ parser.add_argument('--u_rel_tgt', type=int, default=64, help='resolution of u(x
 
 parser.add_argument('--lr', type=float, default=1e-3, help='learning rate of branch and trunk')
 
-parser.add_argument('--O_step_num', type=int, default=6000, help='batch size of both domain')
 parser.add_argument('--cost', type=float, default=1e0, help='trade-off of alignment term')
-parser.add_argument('--reg', type=float, default=1e-3, help='trade-off of alignment term')
+parser.add_argument('--reg', type=float, default=1e-1, help='trade-off of alignment term')
 
 args = parser.parse_args()
 
@@ -92,7 +91,6 @@ G_optimizer = optim.Adam([
 G_scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer=G_optimizer, T_max=args.num_epoch)
 ################### T #####################
 OT_map = NeuralOT().to(device)
-param_pth =  './model_param/OTM/' + args.src + '_' + args.tgt + '/Darcy_'+ args.src + '_' + args.tgt + '_OTM_' + str(args.num_train_tgt_labeled) + '_' + str(args.O_step_num) + '.pt' 
 OT_map.load_state_dict(torch.load(param_pth))
 T_optimizer = optim.Adam(OT_map.parameters(), lr=args.lr)
 best_T = NeuralOT()

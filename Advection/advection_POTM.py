@@ -37,7 +37,7 @@ parser.add_argument('--lr', type=float, default=1e-3, help='learning rate of bra
 
 
 parser.add_argument('--step_num', type=int, default=6000, help='batch size of both domain')
-parser.add_argument('--reg', type=float, default=1e-0, help='trade-off of alignment term')
+parser.add_argument('--reg', type=float, default=1e-1, help='trade-off of alignment term')
 args = parser.parse_args()
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 batch_size = min(args.num_train_tgt_labeled, args.batch_size)
